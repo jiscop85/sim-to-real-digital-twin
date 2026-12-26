@@ -16,7 +16,7 @@ add_library(twin_core SHARED core/src/actuator.cpp core/src/bench.cpp core/src/e
                              core/src/controller.cpp core/src/safety.cpp core/src/capi.cpp)
 target_include_directories(twin_core PUBLIC core/include)
 target_link_libraries(twin_core PUBLIC Threads::Threads)
-target_compile_options(twin_core PRIVATE -Wall -Wextra -Werror -fno-trapping-math -fno-math-errno)
+target_compile_options(twin_core PRIVATE -Wall -Wextra $<$<BOOL:${TWIN_TESTS}>:-Werror> -fno-trapping-math -fno-math-errno)
 set_target_properties(twin_core PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/twin/_lib)
 
 if(MUJOCO_DIR)

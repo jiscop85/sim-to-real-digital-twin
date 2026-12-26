@@ -69,7 +69,7 @@ class World : public RobotPort {
   std::mt19937 rng_;
   std::normal_distribution<double> normal_;
   bool on_ = true, pushed_ = false;
-  double energy_ = 0, tracking_ = 0, tilt_ = 0, saturated_ = 0, yaw_error_ = 0;
+  double energy_ = 0, tracking_ = 0, tilt_ = 0, saturated_ = 0;
   double start_time_ = 0, start_x_ = 0, start_y_ = 0;
   bool measuring_ = false;
   long samples_ = 0;
