@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Sim-to-real robotics: digital twin of a servo and transfer of a walking controller"
+message: "If you use this project, please cite it as below."
+type: software
+authors:
+  - given-names: Arash
+    family-names: Javadifar
+repository-code: "https://github.com/jiscop85/sim-to-real-digital-twin"
+license: MIT
+version: 0.1.0
