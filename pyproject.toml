@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim-to-real-digital-twin"
+version = "0.1.0"
+description = "Digital twin of a real servo, and transfer of a walking controller from simulation towards hardware"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Arash Javadifar" }]
+requires-python = ">=3.10"
+dependencies = ["mujoco>=3.2", "numpy>=1.24", "cma>=3.3", "scipy>=1.10"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "matplotlib", "pillow"]
+
+[tool.setuptools]
+packages = ["twin"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
