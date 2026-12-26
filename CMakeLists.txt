@@ -21,6 +21,14 @@ set_target_properties(twin_core PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOUR
 
 if(MUJOCO_DIR)
   file(GLOB MUJOCO_LIBRARY "${MUJOCO_DIR}/libmujoco.so*" "${MUJOCO_DIR}/libmujoco*.dylib")
+  if(APPLE)
+    # The library asks for its place in a framework folder, which the pip package does not have. A link provides it.
+    foreach(LIBRARY ${MUJOCO_LIBRARY})
+      get_filename_component(NAME ${LIBRARY} NAME)
+      file(MAKE_DIRECTORY ${CMAKE_SOURCE_DIR}/twin/_lib/mujoco.framework/Versions/A)
+      file(CREATE_LINK ${LIBRARY} ${CMAKE_SOURCE_DIR}/twin/_lib/mujoco.framework/Versions/A/${NAME} SYMBOLIC)
+    endforeach()
+  endif()
   target_sources(twin_core PRIVATE core/src/world.cpp)
   target_compile_definitions(twin_core PUBLIC TWIN_WITH_MUJOCO)
   target_include_directories(twin_core SYSTEM PUBLIC "${MUJOCO_DIR}/include")
